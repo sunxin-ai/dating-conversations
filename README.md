@@ -1,8 +1,8 @@
 # dating-conversations
 
-给 AI 编码助手用的中文 skill：**她发来的一条不知道怎么接、聊着聊着凉了、写好的话拿不准该不该发——这些时候用。**
+**中文** · [English](README.en.md)
 
-底本是 Mark Manson 的《Models: Attract Women Through Honesty》。作者从 PUA 圈子里出来之后反水写的这本，核心论点是吸引力来自脆弱和不匮乏，不是话术。
+给 AI 编码助手用的中文 skill：**她发来的一条不知道怎么接、聊着聊着凉了、写好的话拿不准该不该发——这些时候用。**
 
 ## 能解决什么问题
 
@@ -53,6 +53,12 @@ git clone https://github.com/<你的用户名>/dating-conversations ~/.agents/sk
 ```
 
 装完重开一个会话即可（三家都是启动时读 skill 列表）。
+用 `git clone` 直装的话，仓库自己的文件（README、install.sh、LICENSE）会跟着留在 skill 目录里。不影响使用，想弄干净就顺手删掉：
+
+```bash
+cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitignore
+```
+
 
 **装多个环境**，用自带脚本，它会自动检测你装了哪些工具，真身放一处、其余软链指过去，避免多份内容漂移：
 
@@ -64,6 +70,24 @@ cd dating-conversations && ./install.sh
 加 `--dry-run` 可以先看它要做什么。
 
 > **两个坑**：Claude Code 只读 `~/.claude/skills/`，**不读** `~/.agents/skills/`。Codex 会把 `~/.codex/skills/` 和 `~/.agents/skills/` 当成两个独立目录分别加载，同一个 skill 放两边会出现重复条目——二选一。
+
+### 确认装好了
+
+重开会话后随便说一句：
+
+```
+她刚回我"哈哈哈你好逗"然后就没了，怎么接
+```
+
+它给你三个能直接发的整句，每个下面标着会把对话带到哪，就是装好了。什么反应都没有的话，多半是装错了目录——回头看上面那张表。
+
+### 更新
+
+```bash
+cd <你 clone 的目录> && git pull
+```
+
+用 `install.sh` 装的，`git pull` 之后再跑一次脚本，它会提示已存在——先 `rm -rf` 掉目标目录再跑即可。
 
 ## 怎么用
 
@@ -91,11 +115,9 @@ cd dating-conversations && ./install.sh
 
 ## 底本
 
-- **主干**：Mark Manson《Models: Attract Women Through Honesty》
-- **依恋类型**：Amir Levine & Rachel Heller《Attached》
-- **亲密感的逐级建立**：Arthur Aron 关于相互暴露的实验研究
-
-本仓库是面向中文语境的方法概括与判据补充，不含原书文本，非授权、非节译。想系统看，请读原书——尤其是 Manson 那本。
+- 主干：Mark Manson《Models: Attract Women Through Honesty》
+- 依恋类型：Amir Levine & Rachel Heller《Attached》
+- 亲密感的逐级建立：Arthur Aron 关于相互暴露的实验研究
 
 ## 目录
 
@@ -110,7 +132,8 @@ install.sh              跨运行时安装脚本
 ## 卸载
 
 ```bash
-rm -rf ~/.claude/skills/dating-conversations ~/.agents/skills/dating-conversations ~/.codex/skills/dating-conversations
+# 装到哪就删哪（下面三个删不存在的也不报错）
+rm -rf ~/.claude/skills/dating-conversations ~/.codex/skills/dating-conversations ~/.agents/skills/dating-conversations
 ```
 
 ## License

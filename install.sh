@@ -63,7 +63,15 @@ link_to() {
   say "  ✅ 已链: $dest -> $PRIMARY/$NAME"
 }
 
-say "真身安装位置: $PRIMARY"
+if [ "$PRIMARY" = "$CLAUDE" ]; then
+  say "真身装到: $PRIMARY"
+  say "         （Claude Code 只读这里；下面再软链一份到 ~/.agents/skills 覆盖其余工具）"
+else
+  say "真身装到: $PRIMARY"
+  say "         （没检测到 Claude Code。~/.agents/skills 一处即可覆盖 Codex / Copilot CLI /"
+  say "           Gemini CLI / DeepSeek Harness——所以不再往 ~/.codex/skills 放，"
+  say "           否则 Codex 会把两个目录分别加载，出现重复条目）"
+fi
 install_real "$PRIMARY"
 
 # ~/.agents/skills 一条链同时覆盖 Codex / Copilot CLI / Gemini CLI / DeepSeek Harness。
