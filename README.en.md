@@ -38,7 +38,13 @@ You say "she told me we're not right for each other, but I think she just doesn'
 
 ## Install
 
-> This repo is markdown plus one `install.sh`. No network calls, no `curl | bash`, no executable code. Read the whole thing in two minutes before you install it.
+| If you use | Install into |
+|---|---|
+| Claude Code | `~/.claude/skills/` (**this one only** — it does not read `~/.agents/skills/`) |
+| Codex | `~/.codex/skills/` **or** `~/.agents/skills/`, pick one (both are loaded separately, so putting it in both gives a duplicate entry) |
+| Copilot CLI / Gemini CLI / DeepSeek Harness | `~/.agents/skills/` |
+
+> This repo is markdown plus one `install.sh`. No network calls, no `curl | bash`; the only executable file is `install.sh`, about a hundred lines, and you can read it before installing.
 
 **Claude Code**
 
@@ -67,15 +73,15 @@ git clone https://github.com/sunxin-ai/dating-conversations ~/.agents/skills/dat
 >   disabled: false
 > ```
 
-Start a new session afterwards — all three read the skill list at startup.
-Cloning straight into the skills directory also leaves the repo's own files (README, install.sh, LICENSE) sitting in there. Harmless, but if you want it clean:
+Codex and DSH need a fresh session; Claude Code usually picks it up right away.
+Cloning straight into the skills directory also leaves the repo's own files in there. Harmless, but if you want it clean (keep `LICENSE` — attribution travels with it):
 
 ```bash
-cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitignore
+cd ~/.claude/skills/dating-conversations && rm -rf .git .gitignore install.sh README*.md EXAMPLE.md
 ```
 
 
-**Installing into more than one**, use the bundled script. It detects what you have, keeps one real copy and symlinks the rest so the copies can't drift apart:
+**To install into more than one**, use the bundled script. It detects what you have, keeps one real copy and symlinks the rest so the copies can't drift apart:
 
 ```bash
 git clone https://github.com/sunxin-ai/dating-conversations
@@ -94,12 +100,12 @@ Start a new session and say (in Chinese):
 她刚回我"哈哈哈你好逗"然后就没了，怎么接
 ```
 
-If it give you three complete lines you can send, each labeled with where it takes the conversation, you're set. If nothing happens, it's almost certainly in the wrong directory — check the table above.
+If it gives you three complete lines you can send, each labeled with where it takes the conversation, you're set. If nothing happens, it's almost certainly in the wrong directory — check it against the table above.
 
 ### Updating
 
 ```bash
-cd the directory you cloned into && git pull
+cd /path/where/you/cloned/dating-conversations && git pull
 ```
 
 If you installed with `install.sh`, re-running it after a pull will say the target already exists — `rm -rf` the installed directory first, then run it again.
@@ -126,7 +132,9 @@ No command to type. Just say what's going on — in Chinese:
 
 ## Boundaries
 
-No manipulation tactics — no negging, push-pull, engineered coldness to create anxiety, no invented time pressure. When someone has clearly said they're not interested, it will not give you lines for trying again; it gives you one line for exiting with dignity. It won't invent experiences for you or help you play a character. It won't send anything for you.
+No manipulation tactics — no negging, push-pull, engineered coldness to create anxiety, no invented time pressure. When someone has clearly said they're not interested, it will not give you lines for trying again; it gives you one line for exiting with dignity. It won't invent experiences for you or help you play a character. It won't send anything for you. It won't help with someone who has a partner, a direct report in a reporting relationship, or anyone who is clearly a minor.
+
+The example lines are written for a man pursuing a woman; the reasoning is general, the lines are not.
 
 ## Source
 
@@ -143,6 +151,9 @@ references/
                         reading temperature, Chinese soft-no phrasings, attachment styles
   phrasebank.md         complete lines you can copy + list of phrases to avoid
 install.sh              cross-runtime installer
+README.md / README.en.md
+EXAMPLE.md              full transcripts, one per mode
+LICENSE                 CC BY 4.0
 ```
 
 ## Uninstall
@@ -154,4 +165,6 @@ rm -rf ~/.claude/skills/dating-conversations ~/.codex/skills/dating-conversation
 
 ## License
 
-[CC BY 4.0](LICENSE)
+[CC BY 4.0](LICENSE) © 2026 [sunxin-ai](https://github.com/sunxin-ai)
+
+Copy, modify, redistribute — commercially too. Just credit the source.

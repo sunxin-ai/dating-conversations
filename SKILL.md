@@ -1,8 +1,8 @@
 ---
 name: dating-conversations
 description: 追人或暧昧期聊天卡住时使用：她发来的一条不知道怎么接、聊凉了想知道哪里说错、写好的表白或邀约拿不准发不发、对方说了"不合适""还是做朋友吧"之后怎么办。也用于贴出聊天记录或截图问"她这是什么意思""我该怎么回"、消息发出去一直没回、想约她但不知道怎么开口。
-version: 1.0.0
 metadata:
+  version: \"1.0.0\"
   short-description: 追人或暧昧期聊天的接话、改写与复盘
 ---
 
@@ -61,7 +61,7 @@ metadata:
 |---|---|
 | 接话 | `references/models.md`（温度读法）、`references/phrasebank.md` |
 | 改写 | `references/models.md`、`references/phrasebank.md` |
-| 复盘 | `references/models.md` |
+| 复盘 | `references/models.md`、`references/phrasebank.md`（第 4 块要给可直接发的整句）|
 
 ## 骨架是下限，不是上限
 

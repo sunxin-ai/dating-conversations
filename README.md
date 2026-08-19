@@ -36,7 +36,13 @@
 
 ## 装
 
-> 仓库里只有 markdown 和一个 `install.sh`。不联网、不 `curl | bash`、没有任何可执行代码。装之前可以自己翻一遍，两分钟读得完。
+| 你在用 | 装到哪 |
+|---|---|
+| Claude Code | `~/.claude/skills/` （**只认这一个**，不读 `~/.agents/skills/`）|
+| Codex | `~/.codex/skills/` 或 `~/.agents/skills/`，**二选一**（两个目录会被分别加载，都放会出现重复条目）|
+| Copilot CLI / Gemini CLI / DeepSeek Harness | `~/.agents/skills/` |
+
+> 仓库里只有 markdown 和一个 `install.sh`。不联网、不 `curl | bash`；唯一的可执行文件就是 `install.sh`，一百来行，装之前可以自己读完。
 
 **Claude Code**
 
@@ -65,11 +71,11 @@ git clone https://github.com/sunxin-ai/dating-conversations ~/.agents/skills/dat
 >   disabled: false
 > ```
 
-装完重开一个会话即可（三家都是启动时读 skill 列表）。
-用 `git clone` 直装的话，仓库自己的文件（README、install.sh、LICENSE）会跟着留在 skill 目录里。不影响使用，想弄干净就顺手删掉：
+Codex / DSH 需要重开一个会话才认；Claude Code 通常当场就能认到。
+用 `git clone` 直装的话，仓库自己的文件会跟着留在 skill 目录里。不影响使用，想弄干净就顺手删掉（`LICENSE` 留着，署名要跟着走）：
 
 ```bash
-cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitignore
+cd ~/.claude/skills/dating-conversations && rm -rf .git .gitignore install.sh README*.md EXAMPLE.md
 ```
 
 
@@ -92,15 +98,17 @@ cd dating-conversations && ./install.sh
 她刚回我"哈哈哈你好逗"然后就没了，怎么接
 ```
 
-它给你三个能直接发的整句，每个下面标着会把对话带到哪，就是装好了。什么反应都没有的话，多半是装错了目录——回头看上面那张表。
+它给你三个能直接发的整句，每个下面标着会把对话带到哪，就是装好了。什么反应都没有的话，多半是装错了目录——回头对一下上面那张表。
 
 ### 更新
 
 ```bash
-cd 你 clone 的目录 && git pull
+cd /你/clone/到的/路径/dating-conversations && git pull
 ```
 
 用 `install.sh` 装的，`git pull` 之后再跑一次脚本，它会提示已存在——先 `rm -rf` 掉目标目录再跑即可。
+
+（注意：上面那条手动清理命令会删掉 README，`git pull` 时它会被恢复回来，属正常。）
 
 ## 怎么用
 
@@ -124,7 +132,9 @@ cd 你 clone 的目录 && git pull
 
 ## 边界
 
-不给操纵型工具（打压、推拉、故意冷淡制造焦虑、编时间压力）。对方明确说了不想继续时，不给"怎么再试一次"的话术，只给一句体面收场的话。不帮你编经历、装人设。不代发。
+不给操纵型工具（打压、推拉、故意冷淡制造焦虑、编时间压力）。对方明确说了不想继续时，不给"怎么再试一次"的话术，只给一句体面收场的话。不帮你编经历、装人设。不代发。涉及已有伴侣的人、职权关系里的下属、明显未成年，不做。
+
+例句是按男生追女生写的，判据通用，例句需要自己换。
 
 ## 底本
 
@@ -140,6 +150,9 @@ references/
   models.md             内核（匮乏/分享/脆弱/极化）、温度读法、中文软拒绝句式、依恋类型
   phrasebank.md         可直接复制的整句 + 禁用句清单
 install.sh              跨运行时安装脚本
+README.md / README.en.md
+EXAMPLE.md              三个模式的完整实录
+LICENSE                 CC BY 4.0
 ```
 
 ## 卸载
@@ -151,4 +164,6 @@ rm -rf ~/.claude/skills/dating-conversations ~/.codex/skills/dating-conversation
 
 ## License
 
-[CC BY 4.0](LICENSE)
+[CC BY 4.0](LICENSE) © 2026 [sunxin-ai](https://github.com/sunxin-ai)
+
+随便用、随便改、随便分发，注明出处即可。
