@@ -34,22 +34,24 @@
 
 ## 装
 
+> 仓库里只有 markdown 和一个 `install.sh`。不联网、不 `curl | bash`、没有任何可执行代码。装之前可以自己翻一遍，两分钟读得完。
+
 **Claude Code**
 
 ```bash
-git clone https://github.com/<你的用户名>/dating-conversations ~/.claude/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/<你的用户名>/dating-conversations ~/.codex/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/<你的用户名>/dating-conversations ~/.agents/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.agents/skills/dating-conversations
 ```
 
 装完重开一个会话即可（三家都是启动时读 skill 列表）。
@@ -63,7 +65,7 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **装多个环境**，用自带脚本，它会自动检测你装了哪些工具，真身放一处、其余软链指过去，避免多份内容漂移：
 
 ```bash
-git clone https://github.com/<你的用户名>/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations
 cd dating-conversations && ./install.sh
 ```
 
@@ -84,7 +86,7 @@ cd dating-conversations && ./install.sh
 ### 更新
 
 ```bash
-cd <你 clone 的目录> && git pull
+cd 你 clone 的目录 && git pull
 ```
 
 用 `install.sh` 装的，`git pull` 之后再跑一次脚本，它会提示已存在——先 `rm -rf` 掉目标目录再跑即可。

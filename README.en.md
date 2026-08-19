@@ -36,22 +36,24 @@ You say "she told me we're not right for each other, but I think she just doesn'
 
 ## Install
 
+> This repo is markdown plus one `install.sh`. No network calls, no `curl | bash`, no executable code. Read the whole thing in two minutes before you install it.
+
 **Claude Code**
 
 ```bash
-git clone https://github.com/<your-username>/dating-conversations ~/.claude/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/<your-username>/dating-conversations ~/.codex/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/<your-username>/dating-conversations ~/.agents/skills/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.agents/skills/dating-conversations
 ```
 
 Start a new session afterwards — all three read the skill list at startup.
@@ -65,7 +67,7 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **Installing into more than one**, use the bundled script. It detects what you have, keeps one real copy and symlinks the rest so the copies can't drift apart:
 
 ```bash
-git clone https://github.com/<your-username>/dating-conversations
+git clone https://github.com/YOUR-USERNAME/dating-conversations
 cd dating-conversations && ./install.sh
 ```
 
@@ -86,7 +88,7 @@ If it give you three complete lines you can send, each labeled with where it tak
 ### Updating
 
 ```bash
-cd <where you cloned it> && git pull
+cd the directory you cloned into && git pull
 ```
 
 If you installed with `install.sh`, re-running it after a pull will say the target already exists — `rm -rf` the installed directory first, then run it again.
