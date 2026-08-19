@@ -5,7 +5,10 @@
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-NAME="$(basename "$SRC")"
+# skill 名字取自 SKILL.md 的 frontmatter，不取目录名 ——
+# 否则别人 clone 到别的目录名（git clone <url> myskill）就会装成错误的名字。
+NAME="$(sed -n 's/^name:[[:space:]]*//p' "$SRC/SKILL.md" | head -1 | tr -d '\r')"
+[ -n "$NAME" ] || { echo "读不到 SKILL.md 里的 name 字段，中止"; exit 1; }
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 
 say()  { printf '%s\n' "$*"; }
