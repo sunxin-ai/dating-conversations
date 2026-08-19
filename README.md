@@ -6,6 +6,8 @@
 
 ## 能解决什么问题
 
+> 想先看它到底吐出来什么？[**三个模式各一次完整实录 →**](EXAMPLE.md)（一个字没删）
+
 **① 她刚发来一条，你不知道怎么接。**
 
 给你 3 个能直接复制发出去的整句，**去向互不相同**——换轨、把话头转回她、往前推一步——每个下面标明"这么发之后大概率会发生什么"，让你自己挑。外加一个"别这么回"，以及它会露出什么。
@@ -34,27 +36,34 @@
 
 ## 装
 
-> 仓库叫「恋爱军师」，装进去的目录是 `dating-conversations`——skill 的名字只允许小写字母和连字符，这是格式规定，两者不一致是正常的。
-
 > 仓库里只有 markdown 和一个 `install.sh`。不联网、不 `curl | bash`、没有任何可执行代码。装之前可以自己翻一遍，两分钟读得完。
 
 **Claude Code**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.claude/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.codex/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.agents/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.agents/skills/dating-conversations
 ```
+
+> **DSH 用户注意**：web 端默认不读磁盘 skill（headless 端是读的）。在 `~/.dsh/profiles/web/cordis.patch.yml` 里加上这两条，然后重启 DSH：
+>
+> ```yaml
+> - id: skill-filesystem
+>   disabled: false
+> - id: tool-skill
+>   disabled: false
+> ```
 
 装完重开一个会话即可（三家都是启动时读 skill 列表）。
 用 `git clone` 直装的话，仓库自己的文件（README、install.sh、LICENSE）会跟着留在 skill 目录里。不影响使用，想弄干净就顺手删掉：
@@ -67,8 +76,8 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **装多个环境**，用自带脚本，它会自动检测你装了哪些工具，真身放一处、其余软链指过去，避免多份内容漂移：
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师
-cd 恋爱军师 && ./install.sh
+git clone https://github.com/sunxin-ai/dating-conversations
+cd dating-conversations && ./install.sh
 ```
 
 加 `--dry-run` 可以先看它要做什么。

@@ -8,6 +8,8 @@ A Chinese-language skill for general-purpose AI agents: **she sent something and
 
 ## What it's for
 
+> Want to see what it actually produces? [**One full transcript per mode →**](EXAMPLE.md) (nothing trimmed)
+
 **① She just sent something and you're stuck.**
 
 You get 3 complete lines you can copy and send, and they **go in different directions** — change the subject to something she mentioned before, hand the topic back to her, or move things forward — each labeled with what will probably happen after you send it, so you pick. Plus one "don't reply like this," and what that would reveal about you.
@@ -36,27 +38,34 @@ You say "she told me we're not right for each other, but I think she just doesn'
 
 ## Install
 
-> The repo is named 恋爱军师; the installed directory is `dating-conversations`. Skill names may only contain lowercase letters and hyphens, so the two differ by design.
-
 > This repo is markdown plus one `install.sh`. No network calls, no `curl | bash`, no executable code. Read the whole thing in two minutes before you install it.
 
 **Claude Code**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.claude/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.codex/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师 ~/.agents/skills/dating-conversations
+git clone https://github.com/sunxin-ai/dating-conversations ~/.agents/skills/dating-conversations
 ```
+
+> **DSH users**: the web profile does not read skills from disk by default (headless does). Add these to `~/.dsh/profiles/web/cordis.patch.yml` and restart DSH:
+>
+> ```yaml
+> - id: skill-filesystem
+>   disabled: false
+> - id: tool-skill
+>   disabled: false
+> ```
 
 Start a new session afterwards — all three read the skill list at startup.
 Cloning straight into the skills directory also leaves the repo's own files (README, install.sh, LICENSE) sitting in there. Harmless, but if you want it clean:
@@ -69,8 +78,8 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **Installing into more than one**, use the bundled script. It detects what you have, keeps one real copy and symlinks the rest so the copies can't drift apart:
 
 ```bash
-git clone https://github.com/sunxin-ai/恋爱军师
-cd 恋爱军师 && ./install.sh
+git clone https://github.com/sunxin-ai/dating-conversations
+cd dating-conversations && ./install.sh
 ```
 
 `--dry-run` shows what it would do without touching anything.
