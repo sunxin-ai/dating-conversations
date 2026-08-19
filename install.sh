@@ -48,7 +48,8 @@ install_real() {
   run "cp -R '$SRC' '$dest'"
   # 只留 skill 本体与许可证。README/.gitignore/install.sh 是仓库的东西，不是 skill 的东西——
   # Codex 的 skill-creator 明确建议 skill 目录里不要放 README，会白占模型的读取预算。
-  run "rm -rf '$dest/.git' '$dest/install.sh' '$dest/README.md' '$dest/.gitignore'"
+  # 用通配删掉所有 README（README.md / README.en.md / 以后可能加的别的语言版本）
+  run "rm -rf '$dest/.git' '$dest/install.sh' '$dest/.gitignore'; rm -f '$dest'/README*.md"
   say "  ✅ 已装: $dest"
 }
 
