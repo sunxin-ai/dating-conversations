@@ -1,8 +1,8 @@
-# dating-conversations
+# 恋爱军师
 
 **中文** · [English](README.en.md)
 
-给 AI 编码助手用的中文 skill：**她发来的一条不知道怎么接、聊着聊着凉了、写好的话拿不准该不该发——这些时候用。**
+给通用 AI Agent 用的中文 skill：**她发来的一条不知道怎么接、聊着聊着凉了、写好的话拿不准该不该发——这些时候用。**
 
 ## 能解决什么问题
 
@@ -34,24 +34,26 @@
 
 ## 装
 
+> 仓库叫「恋爱军师」，装进去的目录是 `dating-conversations`——skill 的名字只允许小写字母和连字符，这是格式规定，两者不一致是正常的。
+
 > 仓库里只有 markdown 和一个 `install.sh`。不联网、不 `curl | bash`、没有任何可执行代码。装之前可以自己翻一遍，两分钟读得完。
 
 **Claude Code**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.claude/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.codex/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.agents/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.agents/skills/dating-conversations
 ```
 
 装完重开一个会话即可（三家都是启动时读 skill 列表）。
@@ -65,8 +67,8 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **装多个环境**，用自带脚本，它会自动检测你装了哪些工具，真身放一处、其余软链指过去，避免多份内容漂移：
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations
-cd dating-conversations && ./install.sh
+git clone https://github.com/sunxin-ai/恋爱军师
+cd 恋爱军师 && ./install.sh
 ```
 
 加 `--dry-run` 可以先看它要做什么。

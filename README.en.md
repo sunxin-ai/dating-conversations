@@ -1,8 +1,8 @@
-# dating-conversations
+# 恋爱军师
 
 [中文](README.md) · **English**
 
-A Chinese-language skill for AI coding assistants: **she sent something and you don't know how to reply, the conversation went cold, or you've written something and can't tell whether to send it.**
+A Chinese-language skill for general-purpose AI agents: **she sent something and you don't know how to reply, the conversation went cold, or you've written something and can't tell whether to send it.**
 
 > **This skill works in Chinese.** It reads Chinese chat logs and gives back Chinese lines you can copy and send. If you don't date in Chinese, this isn't for you.
 
@@ -36,24 +36,26 @@ You say "she told me we're not right for each other, but I think she just doesn'
 
 ## Install
 
+> The repo is named 恋爱军师; the installed directory is `dating-conversations`. Skill names may only contain lowercase letters and hyphens, so the two differ by design.
+
 > This repo is markdown plus one `install.sh`. No network calls, no `curl | bash`, no executable code. Read the whole thing in two minutes before you install it.
 
 **Claude Code**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.claude/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.claude/skills/dating-conversations
 ```
 
 **Codex**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.codex/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.codex/skills/dating-conversations
 ```
 
 **Copilot CLI / Gemini CLI / DeepSeek Harness**
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations ~/.agents/skills/dating-conversations
+git clone https://github.com/sunxin-ai/恋爱军师 ~/.agents/skills/dating-conversations
 ```
 
 Start a new session afterwards — all three read the skill list at startup.
@@ -67,8 +69,8 @@ cd ~/.claude/skills/dating-conversations && rm -rf README*.md install.sh .gitign
 **Installing into more than one**, use the bundled script. It detects what you have, keeps one real copy and symlinks the rest so the copies can't drift apart:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/dating-conversations
-cd dating-conversations && ./install.sh
+git clone https://github.com/sunxin-ai/恋爱军师
+cd 恋爱军师 && ./install.sh
 ```
 
 `--dry-run` shows what it would do without touching anything.
